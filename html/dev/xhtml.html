@@ -11,7 +11,7 @@
   
   
   
-  <header id="head" class="head with-buttons"><a href="https://whatwg.org/" class="logo"><img width="100" alt="WHATWG" crossorigin="" class="darkmode-aware" src="https://resources.whatwg.org/logo.svg" height="100"></a><hgroup><h1><a rel="home" href="./dev" />HTML: The Living Standard</a></h1><p id="dev-edition-h2">Edition for Web Developers — Last Updated <span class="pubdate">19 November 2026</span></hgroup>
+  <header id="head" class="head with-buttons"><a href="https://whatwg.org/" class="logo"><img width="100" alt="WHATWG" crossorigin="" class="darkmode-aware" src="https://resources.whatwg.org/logo.svg" height="100"></a><hgroup><h1><a rel="home" href="./dev" />HTML: The Living Standard</a></h1><p id="dev-edition-h2">Edition for Web Developers — Last Updated <span class="pubdate">12 December 2026</span></hgroup>
    
 
    <div id="search"><input placeholder="Search. Press &apos;/&apos;" autocomplete="off" name="query" id="query" type="search"><ol id="results"></ol>
@@ -115,6 +115,10 @@
 <c- f>optgroup </c-><c- p>{</c->
   <c- k>display</c-><c- p>:</c-> block<c- p>;</c->
   <c- k>font-weight</c-><c- p>:</c-> bolder<c- p>;</c->
+<c- p>}</c->
+
+<c- f>select selectedcontent > option:not(:checked) </c-><c- p>{</c->
+  <c- k>display</c-><c- p>:</c-> none<c- p>;</c->
 <c- p>}</c-></code></pre>
 
   <p>次のスタイルは、<code id="the-xhtml-syntax:the-select-element"><a href="form-elements.html#the-select-element">select</a></code>要素が<span>ロップダウンボックス</span>としてレンダリングされるときに、これらの要素に適用されることが<span>予期される</span>ものである：</p>
@@ -154,17 +158,17 @@
   <c- k>box-sizing</c-><c- p>:</c-> border-box<c- p>;</c->
 <c- p>}</c->
 
-<c- f>select option:enabled:hover </c-><c- p>{</c->
+<c- f>select option:not(selectedcontent option):enabled:hover </c-><c- p>{</c->
   <c- k>background-color</c-><c- p>:</c-> <c- nf>color-mix</c-><c- p>(</c->currentColor <c- m>10</c-><c- l>%</c-><c- p>,</c-> transparent<c- p>);</c->
 <c- p>}</c->
-<c- f>select option:enabled:active </c-><c- p>{</c->
+<c- f>select option:not(selectedcontent option):enabled:active </c-><c- p>{</c->
   <c- k>background-color</c-><c- p>:</c-> <c- nf>color-mix</c-><c- p>(</c->currentColor <c- m>20</c-><c- l>%</c-><c- p>,</c-> transparent<c- p>);</c->
 <c- p>}</c->
-<c- f>select option:disabled </c-><c- p>{</c->
+<c- f>select option:not(selectedcontent option):disabled </c-><c- p>{</c->
   <c- k>color</c-><c- p>:</c-> <c- nf>color-mix</c-><c- p>(</c->currentColor <c- m>50</c-><c- l>%</c-><c- p>,</c-> transparent<c- p>);</c->
 <c- p>}</c->
 
-<c- f>select option </c-><c- p>{</c->
+<c- f>select option:not(selectedcontent option) </c-><c- p>{</c->
   <c- k>min-inline-size</c-><c- p>:</c-> <c- m>24</c-><c- l>px</c-><c- p>;</c->
   <c- k>min-block-size</c-><c- p>:</c-> <c- nf>max</c-><c- p>(</c-><c- m>24</c-><c- l>px</c-><c- p>,</c-> <c- m>1</c-><c- l>lh</c-><c- p>);</c->
   <c- k>padding-inline</c-><c- p>:</c-> <c- m>0.5</c-><c- l>em</c-><c- p>;</c->
@@ -196,7 +200,9 @@
   <c- k>min-block-size</c-><c- p>:</c-> <c- m>1</c-><c- l>lh</c-><c- p>;</c->
 <c- p>}</c-></code></pre>
 
-  <p>次のスタイルは、<code id="the-xhtml-syntax:the-select-element-5"><a href="form-elements.html#the-select-element">select</a></code>要素が<a id="the-xhtml-syntax:base-appearance-2" href="https://triple-underscore.github.io/css-ui-ja.html#base-appearance" data-x-internal="base-appearance">基底の外観</a>をもつ<span>ドロップダウンボックス</span>としてレンダリングされるときに、これらの要素に適用されることが<span>予期される</span>ものである：</p>
+  <p class="note">The <code id="the-xhtml-syntax:the-option-element"><a href="form-elements.html#the-option-element">option</a></code> elements which are cloned into a <code id="the-xhtml-syntax:the-selectedcontent-element"><a href="form-elements.html#the-selectedcontent-element">selectedcontent</a></code> element are not options of the <code id="the-xhtml-syntax:the-select-element-5"><a href="form-elements.html#the-select-element">select</a></code> element, so the rules above for hovered, active, and disabled <code id="the-xhtml-syntax:the-option-element-2"><a href="form-elements.html#the-option-element">option</a></code> elements, and the rule which gives <code id="the-xhtml-syntax:the-option-element-3"><a href="form-elements.html#the-option-element">option</a></code> elements their minimum size, padding, and flex layout, exclude them with <code>:not(selectedcontent option)</code>. The <a id="the-xhtml-syntax:'::checkmark'" href="https://drafts.csswg.org/css-forms/#checkmark" data-x-internal="'::checkmark'">'::checkmark'</a> rules don't need to exclude them because such <code id="the-xhtml-syntax:the-option-element-4"><a href="form-elements.html#the-option-element">option</a></code> elements are not <span>rendered with base appearance</span>.</p>
+
+  <p>次のスタイルは、<code id="the-xhtml-syntax:the-select-element-6"><a href="form-elements.html#the-select-element">select</a></code>要素が<a id="the-xhtml-syntax:base-appearance-2" href="https://triple-underscore.github.io/css-ui-ja.html#base-appearance" data-x-internal="base-appearance">基底の外観</a>をもつ<span>ドロップダウンボックス</span>としてレンダリングされるときに、これらの要素に適用されることが<span>予期される</span>ものである：</p>
 
   <pre><code class='css'><c- n>@namespace</c-> <c- s>"http://www.w3.org/1999/xhtml"</c-><c- p>;</c->
 
@@ -252,7 +258,7 @@ select::picker-icon {
   margin-inline-start: auto;
 }</code></pre>
 
-  <p>次のスタイルは、<code id="the-xhtml-syntax:the-select-element-6"><a href="form-elements.html#the-select-element">select</a></code>要素が<a id="the-xhtml-syntax:base-appearance-3" href="https://triple-underscore.github.io/css-ui-ja.html#base-appearance" data-x-internal="base-appearance">基底の外観</a>をもつ<span>リストボックス</span>としてレンダリングされるときに、これらの要素に適用されることが<span>予期される</span>ものである：</p>
+  <p>次のスタイルは、<code id="the-xhtml-syntax:the-select-element-7"><a href="form-elements.html#the-select-element">select</a></code>要素が<a id="the-xhtml-syntax:base-appearance-3" href="https://triple-underscore.github.io/css-ui-ja.html#base-appearance" data-x-internal="base-appearance">基底の外観</a>をもつ<span>リストボックス</span>としてレンダリングされるときに、これらの要素に適用されることが<span>予期される</span>ものである：</p>
 
   <pre><code class='css'><c- n>@namespace</c-> <c- s>"http://www.w3.org/1999/xhtml"</c-><c- p>;</c->
 
